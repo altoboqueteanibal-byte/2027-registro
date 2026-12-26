@@ -1,0 +1,6 @@
+{
+  "name": "Registro Escolar - Escuela Cerro Iglesia",
+  "description": "Registro escolar digital optimizado para la Escuela Cerro Iglesia, con gestión de estudiantes, asistencia, notas con fecha, hábitos y promedios.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

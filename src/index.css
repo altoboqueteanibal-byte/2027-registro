@@ -1,0 +1,112 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-teal-brand: #0D8A8F;
+  --color-teal-brand-hover: #096F73;
+  --color-teal-brand-soft: #E6F4F4;
+  --color-sidebar-bg: #0F2C38;
+  --color-sidebar-hover: #183E4D;
+  --color-sidebar-active: #0D8A8F;
+  --color-canvas: #F4F6F8;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: #0f172a;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    padding: 0 !important;
+    color: #0f172a !important;
+  }
+  .no-print,
+  .no-print * {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  .print-reset {
+    margin-left: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow: visible !important;
+  }
+  table {
+    page-break-inside: auto;
+    width: 100% !important;
+    min-width: 0 !important;
+    border-collapse: collapse;
+  }
+  tr {
+    page-break-inside: avoid;
+    page-break-after: auto;
+  }
+  th, td {
+    border: 1px solid #cbd5e1 !important;
+    color: #0f172a !important;
+    background: #ffffff !important;
+    position: static !important;
+  }
+  input, select {
+    border: none !important;
+    background: transparent !important;
+    appearance: none !important;
+    padding: 0 !important;
+  }
+  body.printing-notification-active > #root > div > :not(.notification-modal-root) {
+    display: none !important;
+  }
+  body.printing-notification-active .notification-modal-root {
+    position: static !important;
+    padding: 0 !important;
+    display: block !important;
+  }
+  body.printing-notification-active .notification-modal-card {
+    max-width: 100% !important;
+    max-height: none !important;
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    overflow: visible !important;
+  }
+  body.printing-notification-active .notification-modal-body {
+    overflow: visible !important;
+    padding: 0 !important;
+  }
+}
